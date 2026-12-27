@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn'
 const ANNOUNCEMENTS = [
   'Livraison offerte dès 499 DH d’achat à Casablanca',
   'Paiement à la livraison, partout au Maroc',
-  'Nouvelle collection — caftans brodés main en boutique',
+  'Nouvelle collection — robes longues et abayas en boutique',
 ]
 
 const NAV_LINKS = [

@@ -34,7 +34,7 @@ const COLLECTIONS: Array<{
   {
     category: 'Caftans',
     title: 'Caftans & abayas',
-    text: 'Broderies main et pièces de soirée',
+    text: 'Robes longues, abayas et pièces de soirée',
     image:
       'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
   },
@@ -180,7 +180,7 @@ export function HomePage() {
             L’allure de Casablanca, livrée chez vous.
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-            Robes, caftans brodés main et essentiels premium, choisis avec soin
+            Robes longues, abayas et essentiels premium, choisis avec soin
             dans notre boutique du Maârif. Commandez en toute simplicité sur
             WhatsApp, payez à la livraison.
           </p>
@@ -220,10 +220,10 @@ export function HomePage() {
             />
             <img
               src={heroImage}
-              alt="Cliente CasaStyle avec ses achats, nouvelle collection"
+              alt="Portant de vêtements en tissus clairs de la nouvelle collection CasaStyle"
               width={1200}
               height={1500}
-              className="relative aspect-[4/5] w-full rounded-t-[999px] rounded-b-3xl object-cover"
+              className="relative aspect-[4/5] w-full rounded-t-[999px] rounded-b-3xl object-cover object-[center_72%]"
             />
             <a
               href={boutiqueHref('Caftans')}
@@ -233,7 +233,7 @@ export function HomePage() {
                 Nouvelle collection
               </span>
               <span className="mt-0.5 block font-display text-base font-semibold">
-                Caftans brodés main
+                Robes longues &amp; abayas
               </span>
             </a>
           </div>
@@ -369,8 +369,8 @@ export function HomePage() {
           </h2>
           <p className="mt-4 leading-relaxed text-muted">
             Depuis notre adresse du Maârif, nous habillons Casablanca avec des
-            pièces choisies une à une : caftans brodés par des artisans
-            partenaires, coupes impeccables, matières qui durent. Sans intermédiaire,
+            pièces choisies une à une : robes longues et abayas aux finitions
+            soignées, coupes impeccables, matières qui durent. Sans intermédiaire,
             sans compromis.
           </p>
           <ul className="mt-7 space-y-4">

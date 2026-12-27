@@ -21,7 +21,7 @@ describe('HomePage newsletter', () => {
   it('renders featured products and category collection links', () => {
     render(<HomePage />)
     expect(
-      screen.getByRole('link', { name: 'Voir Caftan brodé sable Anfa' }),
+      screen.getByRole('link', { name: 'Voir Robe de soirée Anfa' }),
     ).toBeInTheDocument()
     const boutiqueLinks = screen.getAllByRole('link', { name: /Découvrir la boutique/ })
     expect(boutiqueLinks.length).toBeGreaterThan(0)

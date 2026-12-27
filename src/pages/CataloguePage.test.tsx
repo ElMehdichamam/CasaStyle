@@ -12,7 +12,7 @@ describe('CataloguePage', () => {
     expect(screen.getByRole('status')).toHaveTextContent('16 produits')
 
     fireEvent.click(screen.getByRole('button', { name: 'Caftans' }))
-    expect(screen.getByRole('status')).toHaveTextContent('3 produits')
+    expect(screen.getByRole('status')).toHaveTextContent('2 produits')
     expect(screen.getByRole('heading', { name: 'Caftans' })).toBeInTheDocument()
   })
 

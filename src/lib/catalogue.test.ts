@@ -26,7 +26,7 @@ describe('filterProducts', () => {
   })
 
   it('searches accent-insensitively', () => {
-    const result = filterProducts(products, { query: 'caftan brode' })
+    const result = filterProducts(products, { query: 'robe de soiree' })
     expect(result.map((p) => p.reference)).toContain('CS-003')
   })
 

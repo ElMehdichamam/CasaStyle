@@ -32,7 +32,7 @@ describe('ProductPage', () => {
     const url = String(open.mock.calls[0]?.[0])
     expect(url.startsWith('https://wa.me/212600000000?text=')).toBe(true)
     const message = decodeURIComponent(url.split('?text=')[1] ?? '')
-    expect(message).toContain('Robe longue fleurie Riad')
+    expect(message).toContain('Robe fleurie portefeuille Riad')
     expect(message).toContain('CS-001')
     expect(message).toContain('Taille : M')
     expect(message).toContain('Quantité : 2')
