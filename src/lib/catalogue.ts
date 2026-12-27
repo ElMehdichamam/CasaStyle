@@ -15,6 +15,11 @@ export function effectivePrice(
   return product.salePrice ?? product.price
 }
 
+export function discountPercent(product: Product): number | null {
+  if (!product.salePrice) return null
+  return Math.round((1 - product.salePrice / product.price) * 100)
+}
+
 function normalize(text: string): string {
   return text
     .toLowerCase()

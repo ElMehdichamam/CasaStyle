@@ -7,9 +7,9 @@ import {
   ShieldCheck,
   Truck,
 } from 'lucide-react'
-import { ProductCard, discountPercent } from '@/components/ProductCard'
+import { ProductCard } from '@/components/ProductCard'
 import { products, type Category } from '@/data/products'
-import { effectivePrice } from '@/lib/catalogue'
+import { discountPercent, effectivePrice } from '@/lib/catalogue'
 import { formatMAD } from '@/lib/format'
 import { boutiqueHref, productHref } from '@/lib/router'
 

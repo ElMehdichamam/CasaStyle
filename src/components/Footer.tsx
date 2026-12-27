@@ -4,6 +4,8 @@ import { CATEGORIES } from '@/data/products'
 import { boutiqueHref } from '@/lib/router'
 import { SHOP_ADDRESS, SHOP_EMAIL, SHOP_HOURS, SOCIAL_LINKS, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '@/config/shop'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 export function Footer() {
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Bonjour CasaStyle, je souhaite des informations.')}`
 
@@ -119,7 +121,7 @@ export function Footer() {
 
       <div className="border-t border-canvas/15">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-[13px] text-canvas/60 sm:px-6 md:flex-row">
-          <p>© {new Date().getFullYear()} CasaStyle — Démonstration. Tous droits réservés.</p>
+          <p>© {CURRENT_YEAR} CasaStyle — Démonstration. Tous droits réservés.</p>
           <p>Prix en dirhams (MAD), TVA incluse.</p>
         </div>
       </div>

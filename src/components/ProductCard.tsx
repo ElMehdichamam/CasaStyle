@@ -1,15 +1,10 @@
 import { MessageCircle } from 'lucide-react'
 import type { Product } from '@/data/products'
-import { effectivePrice } from '@/lib/catalogue'
+import { discountPercent, effectivePrice } from '@/lib/catalogue'
 import { formatMAD } from '@/lib/format'
 import { productHref } from '@/lib/router'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import { cn } from '@/lib/cn'
-
-export function discountPercent(product: Product): number | null {
-  if (!product.salePrice) return null
-  return Math.round((1 - product.salePrice / product.price) * 100)
-}
 
 export function ProductCard({ product }: { product: Product }) {
   const price = effectivePrice(product)
