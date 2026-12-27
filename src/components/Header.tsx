@@ -60,7 +60,7 @@ export function Header({ searchHref }: HeaderProps) {
     setMenuOpen(false)
     document
       .getElementById('pied-de-page')
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      ?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
   }
 
   return (

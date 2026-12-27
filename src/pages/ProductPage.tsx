@@ -54,7 +54,7 @@ function ProductDetails({ product }: { product: Product }) {
       setError('Merci de choisir une taille avant de commander.')
       document
         .getElementById('choix-taille')
-        ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        ?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
       return
     }
     setError(null)
