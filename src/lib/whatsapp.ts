@@ -31,7 +31,7 @@ export function buildWhatsAppUrl(order: WhatsAppOrder): string {
     'Je souhaite commander :',
     `• ${order.productName}`,
     `Référence : ${order.reference}`,
-    ...(order.size ? [`Taille : ${order.size}`] : []),
+    `Taille : ${order.size ?? 'à confirmer'}`,
     `Quantité : ${order.quantity}`,
     `Prix : ${formatMAD(order.price)}`,
     `Total : ${formatMAD(total)}`,
