@@ -3,8 +3,10 @@ import { MessageCircle } from 'lucide-react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { WHATSAPP_NUMBER } from '@/config/shop'
+import { getProductById } from '@/data/products'
 import { CataloguePage } from '@/pages/CataloguePage'
 import { HomePage } from '@/pages/HomePage'
+import { ProductPage } from '@/pages/ProductPage'
 import { parseHash, boutiqueHref, type Route } from '@/lib/router'
 
 function useRoute(): Route {
@@ -26,12 +28,17 @@ function App() {
   const route = useRoute()
 
   useEffect(() => {
-    document.title =
-      route.name === 'product'
-        ? 'CasaStyle — Produit'
-        : route.name === 'catalogue'
+    if (route.name === 'product') {
+      const product = getProductById(route.id)
+      document.title = product
+        ? `${product.name} — CasaStyle`
+        : 'CasaStyle — Produit'
+    } else {
+      document.title =
+        route.name === 'catalogue'
           ? 'CasaStyle — Boutique'
           : 'CasaStyle — Mode à Casablanca'
+    }
   }, [route])
 
   return (
@@ -48,9 +55,7 @@ function App() {
           />
         )}
         {route.name === 'product' && (
-          <p className="mx-auto max-w-3xl px-4 py-20 text-center font-display text-3xl">
-            CasaStyle — produit
-          </p>
+          <ProductPage key={route.id} id={route.id} />
         )}
       </main>
       <Footer />
