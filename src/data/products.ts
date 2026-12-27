@@ -23,8 +23,8 @@ export interface Product {
   featured?: boolean
 }
 
-const img = (id: string, w = 900) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
+const img = (id: string, w = 900, extra = '') =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${extra}&q=80`
 
 export const CATEGORIES: Array<'Toutes' | Category> = [
   'Toutes',
@@ -46,7 +46,7 @@ export const products: Product[] = [
     salePrice: 439,
     category: 'Femmes',
     images: [
-      img('1496747611176-843222e1e57c'),
+      img('1496747611176-843222e1e57c', 900, '&h=1200&crop=top'),
       img('1515372039744-b8f02a3ae446'),
     ],
     sizes: ['S', 'M', 'L', 'XL'],
