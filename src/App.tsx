@@ -3,6 +3,7 @@ import { MessageCircle } from 'lucide-react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { WHATSAPP_NUMBER } from '@/config/shop'
+import { HomePage } from '@/pages/HomePage'
 import { parseHash, boutiqueHref, type Route } from '@/lib/router'
 
 function useRoute(): Route {
@@ -36,9 +37,12 @@ function App() {
     <div className="flex min-h-dvh flex-col">
       <Header searchHref={(q) => boutiqueHref(undefined, q || undefined)} />
       <main className="flex-1">
-        <p className="mx-auto max-w-3xl px-4 py-20 text-center font-display text-3xl">
-          CasaStyle — {route.name}
-        </p>
+        {route.name === 'home' && <HomePage />}
+        {route.name !== 'home' && (
+          <p className="mx-auto max-w-3xl px-4 py-20 text-center font-display text-3xl">
+            CasaStyle — {route.name}
+          </p>
+        )}
       </main>
       <Footer />
       <a

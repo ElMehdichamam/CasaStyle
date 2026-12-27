@@ -1,6 +1,6 @@
 export type Route =
   | { name: 'home' }
-  | { name: 'catalogue'; category: string; query: string }
+  | { name: 'catalogue'; category: string; query: string; promoOnly: boolean }
   | { name: 'product'; id: string }
 
 export function parseHash(hash: string): Route {
@@ -17,6 +17,7 @@ export function parseHash(hash: string): Route {
       name: 'catalogue',
       category: params.get('categorie') ?? 'Toutes',
       query: params.get('recherche') ?? '',
+      promoOnly: params.get('promos') === '1',
     }
   }
 
@@ -28,10 +29,11 @@ export function parseHash(hash: string): Route {
   return { name: 'home' }
 }
 
-export function boutiqueHref(category?: string, query?: string): string {
+export function boutiqueHref(category?: string, query?: string, promoOnly = false): string {
   const params = new URLSearchParams()
   if (category && category !== 'Toutes') params.set('categorie', category)
   if (query) params.set('recherche', query)
+  if (promoOnly) params.set('promos', '1')
   const qs = params.toString()
   return `#/boutique${qs ? `?${qs}` : ''}`
 }

@@ -9,6 +9,13 @@ describe('parseHash', () => {
       name: 'catalogue',
       category: 'Femmes',
       query: 'robe',
+      promoOnly: false,
+    })
+    expect(parseHash('#/boutique?promos=1')).toEqual({
+      name: 'catalogue',
+      category: 'Toutes',
+      query: '',
+      promoOnly: true,
     })
     expect(parseHash('#/produit/robe-riad')).toEqual({
       name: 'product',
@@ -25,6 +32,7 @@ describe('parseHash', () => {
       name: 'catalogue',
       category: 'Caftans',
       query: '',
+      promoOnly: false,
     })
     expect(parseHash(productHref('sac-medina'))).toEqual({
       name: 'product',
