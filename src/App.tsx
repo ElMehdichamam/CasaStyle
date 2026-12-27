@@ -3,6 +3,7 @@ import { MessageCircle } from 'lucide-react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { WHATSAPP_NUMBER } from '@/config/shop'
+import { CataloguePage } from '@/pages/CataloguePage'
 import { HomePage } from '@/pages/HomePage'
 import { parseHash, boutiqueHref, type Route } from '@/lib/router'
 
@@ -38,9 +39,17 @@ function App() {
       <Header searchHref={(q) => boutiqueHref(undefined, q || undefined)} />
       <main className="flex-1">
         {route.name === 'home' && <HomePage />}
-        {route.name !== 'home' && (
+        {route.name === 'catalogue' && (
+          <CataloguePage
+            key={`${route.category}-${route.query}-${route.promoOnly}`}
+            initialCategory={route.category}
+            initialQuery={route.query}
+            initialPromoOnly={route.promoOnly}
+          />
+        )}
+        {route.name === 'product' && (
           <p className="mx-auto max-w-3xl px-4 py-20 text-center font-display text-3xl">
-            CasaStyle — {route.name}
+            CasaStyle — produit
           </p>
         )}
       </main>
