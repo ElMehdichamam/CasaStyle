@@ -1,4 +1,5 @@
-import { Clock, Facebook, Instagram, Mail, MapPin, MessageCircle, Music2 } from 'lucide-react'
+import { Clock, Mail, MapPin, MessageCircle, Music2 } from 'lucide-react'
+import { FacebookIcon, InstagramIcon } from './icons'
 import { CATEGORIES } from '@/data/products'
 import { boutiqueHref } from '@/lib/router'
 import { SHOP_ADDRESS, SHOP_EMAIL, SHOP_HOURS, SOCIAL_LINKS, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '@/config/shop'
@@ -25,7 +26,7 @@ export function Footer() {
               aria-label="CasaStyle sur Instagram"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-canvas/25 transition-colors hover:border-canvas hover:bg-canvas hover:text-ink"
             >
-              <Instagram className="h-5 w-5" />
+              <InstagramIcon className="h-5 w-5" />
             </a>
             <a
               href={SOCIAL_LINKS.facebook}
@@ -34,7 +35,7 @@ export function Footer() {
               aria-label="CasaStyle sur Facebook"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-canvas/25 transition-colors hover:border-canvas hover:text-ink hover:bg-canvas"
             >
-              <Facebook className="h-5 w-5" />
+              <FacebookIcon className="h-5 w-5" />
             </a>
             <a
               href={SOCIAL_LINKS.tiktok}
