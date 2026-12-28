@@ -67,35 +67,40 @@ export function Header({ searchHref }: HeaderProps) {
     <header className="sticky top-0 z-40">
       {/* Barre d’annonce */}
       <div className="bg-ink text-canvas">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-center gap-2 px-4 text-[13px] font-medium sm:px-6">
+        <div className="mx-auto flex min-h-9 max-w-7xl items-center justify-center gap-2 px-4 py-1.5 text-center text-xs leading-snug font-medium sm:px-6 sm:text-[13px]">
           <Truck className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          <p key={announcementIndex} className="animate-fade-in truncate" role="status">
+          <p key={announcementIndex} className="animate-fade-in" role="status">
             {ANNOUNCEMENTS[announcementIndex]}
           </p>
         </div>
       </div>
 
       <div className="border-b border-line bg-canvas/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px]">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:min-h-[72px] lg:gap-4">
           {/* Menu mobile */}
-          <button
-            type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-sand lg:hidden"
-            aria-expanded={menuOpen}
-            aria-controls="menu-mobile"
-            aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="flex items-center min-[375px]:flex-1 lg:hidden">
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-sand"
+              aria-expanded={menuOpen}
+              aria-controls="menu-mobile"
+              aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
 
           {/* Navigation bureau */}
-          <nav aria-label="Navigation principale" className="hidden flex-1 items-center gap-6 lg:flex xl:gap-8">
+          <nav
+            aria-label="Navigation principale"
+            className="hidden flex-1 items-center gap-4 lg:flex xl:gap-7"
+          >
             {NAV_LINKS.slice(0, 4).map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-semibold text-ink/80 transition-colors hover:text-ink"
+                className="whitespace-nowrap py-2 text-sm font-semibold text-ink/80 transition-colors hover:text-ink"
               >
                 {link.label}
               </a>
@@ -103,8 +108,12 @@ export function Header({ searchHref }: HeaderProps) {
           </nav>
 
           {/* Logo */}
-          <a href="#/" className="flex flex-col items-center leading-none" aria-label="CasaStyle — accueil">
-            <span className="font-display text-[26px] font-semibold tracking-tight sm:text-3xl">
+          <a
+            href="#/"
+            className="flex min-h-11 shrink-0 flex-col items-center justify-center py-1 leading-none"
+            aria-label="CasaStyle — accueil"
+          >
+            <span className="font-display text-[24px] font-semibold tracking-tight sm:text-3xl">
               Casa<span className="text-clay">Style</span>
             </span>
             <span className="mt-1 hidden text-[10px] font-semibold tracking-[0.22em] text-muted uppercase sm:block">
@@ -112,13 +121,16 @@ export function Header({ searchHref }: HeaderProps) {
             </span>
           </a>
 
-          <div className="flex flex-1 items-center justify-end gap-1 sm:gap-2">
-            <nav aria-label="Navigation secondaire" className="mr-2 hidden items-center gap-6 lg:flex xl:gap-8">
+          <div className="flex items-center justify-end gap-1 min-[375px]:flex-1 sm:gap-2">
+            <nav
+              aria-label="Navigation secondaire"
+              className="mr-1 hidden items-center gap-4 lg:flex xl:mr-2 xl:gap-7"
+            >
               {NAV_LINKS.slice(4).map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-sm font-semibold text-ink/80 transition-colors hover:text-ink"
+                  className="whitespace-nowrap py-2 text-sm font-semibold text-ink/80 transition-colors hover:text-ink"
                 >
                   {link.label}
                 </a>
@@ -126,7 +138,7 @@ export function Header({ searchHref }: HeaderProps) {
               <button
                 type="button"
                 onClick={scrollToFooter}
-                className="text-sm font-semibold text-ink/80 transition-colors hover:text-ink"
+                className="whitespace-nowrap py-2 text-sm font-semibold text-ink/80 transition-colors hover:text-ink"
               >
                 Contact
               </button>
@@ -138,7 +150,7 @@ export function Header({ searchHref }: HeaderProps) {
               aria-expanded={searchOpen}
               aria-controls="barre-recherche"
               aria-label="Rechercher un produit"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-sand"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-sand"
             >
               <Search className="h-5 w-5" />
             </button>
@@ -148,9 +160,9 @@ export function Header({ searchHref }: HeaderProps) {
               target="_blank"
               rel="noreferrer"
               aria-label="Nous écrire sur WhatsApp"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-3 text-sm font-semibold text-canvas transition-colors hover:bg-clay-dark sm:px-4"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-ink px-3 py-2 text-sm font-semibold text-canvas transition-colors hover:bg-clay-dark sm:px-4"
             >
-              <MessageCircle className="h-5 w-5" aria-hidden />
+              <MessageCircle className="h-5 w-5 shrink-0" aria-hidden />
               <span className="hidden sm:inline">WhatsApp</span>
             </a>
           </div>
@@ -164,7 +176,7 @@ export function Header({ searchHref }: HeaderProps) {
             role="search"
             className="animate-fade-in border-t border-line"
           >
-            <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
+            <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6">
               <Search className="h-5 w-5 shrink-0 text-muted" aria-hidden />
               <label htmlFor="recherche-header" className="sr-only">
                 Rechercher un produit
@@ -176,11 +188,11 @@ export function Header({ searchHref }: HeaderProps) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Rechercher une robe, un caftan, un sac…"
-                className="h-11 w-full bg-transparent text-base outline-none placeholder:text-muted"
+                className="min-h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
               />
               <button
                 type="submit"
-                className="h-11 shrink-0 rounded-full bg-ink px-5 text-sm font-semibold text-canvas hover:bg-clay-dark"
+                className="min-h-11 shrink-0 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-canvas hover:bg-clay-dark sm:px-5"
               >
                 Rechercher
               </button>
@@ -191,9 +203,10 @@ export function Header({ searchHref }: HeaderProps) {
         {/* Menu mobile */}
         <div
           id="menu-mobile"
+          hidden={!menuOpen}
           className={cn(
-            'overflow-hidden border-line transition-[max-height] duration-300 lg:hidden',
-            menuOpen ? 'max-h-[480px] border-t' : 'max-h-0',
+            'max-h-[calc(100dvh-6.5rem)] overflow-y-auto border-t border-line lg:hidden',
+            menuOpen && 'animate-fade-in',
           )}
         >
           <nav aria-label="Menu mobile" className="space-y-1 px-4 py-4 sm:px-6">
@@ -224,11 +237,11 @@ export function Header({ searchHref }: HeaderProps) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Rechercher…"
-                className="h-12 w-full rounded-full border border-line bg-paper px-4 outline-none"
+                className="min-h-12 min-w-0 flex-1 rounded-full border border-line bg-paper px-4 outline-none"
               />
               <button
                 type="submit"
-                className="h-12 shrink-0 rounded-full bg-ink px-5 text-sm font-semibold text-canvas"
+                className="min-h-12 shrink-0 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-canvas"
               >
                 OK
               </button>

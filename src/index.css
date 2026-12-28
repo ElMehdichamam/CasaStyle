@@ -20,6 +20,7 @@ html {
 
 body {
   @apply bg-canvas text-ink font-sans antialiased;
+  overflow-wrap: break-word;
   text-rendering: optimizeLegibility;
 }
 
